@@ -2,17 +2,6 @@
 
 Bloxelizer が出力する CSV または TXT の素材リストを読み込み、Minecraft 建築に必要な素材の収集状況を管理する React + Vite + TypeScript アプリです。
 
-## 実装方針
-
-最初はフロントエンドだけで成立するプロトタイプとして実装します。CSV/TXT の読み込み、差分更新、進捗計算、検索・フィルター、担当者・保管場所入力を React のローカル state で扱い、あとから IndexedDB や Supabase に永続化層を差し替えやすい構成にします。
-
-- `src/materials.ts`: Bloxelizer CSV/TXT のパース、素材データの正規化、CSV再インポート時の差分マージを担当します。
-- `src/calculations.ts`: 不足数、進捗率、スタック換算、シュルカー換算、ダッシュボード集計など副作用のない計算処理を担当します。
-- `src/types.ts`: Material、フィルター、ソートなどアプリ全体で共有する型を定義します。
-- `src/App.tsx`: 画面状態、インポート操作、検索・フィルター、素材カード UI をまとめます。
-
-将来的に Supabase / IndexedDB を追加する場合は、`Material` 型を維持したまま repository/service 層を追加し、現在の `useState` 更新部分を保存 API 呼び出しに置き換えるのが安全です。
-
 ## 主な機能
 
 - プロジェクト名管理と CSV/TXT インポート
